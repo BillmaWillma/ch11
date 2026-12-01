@@ -32,17 +32,36 @@ public class RobotDriver {
             s.turnRight();
         }
         System.out.println("Volt distance travelled: " + s.getDistanceTravelled());
+        System.out.println();
 
         //----------------------------------------------------------------------------------------------------------------------------------
         // B2c:
         
-        Robot t = new Robot("Trian",1, 1);
+        Robot t = new Robot("Trian",-11, -21);
+        moveTo(t, 25, 31);
+        System.out.println(t);
+        moveTo(t, -4, 7);
+        moveTo(t, 0, 0);
+        System.out.println("Is Trian back to (0, 0) " + t.sameSpot(s));
+        System.out.println();
         
-       
+        //----------------------------------------------------------------------------------------------------------------------------------
+        // B2d:
         
+        Robot p = new Robot("BillmaWillma", 0, 0);
+        int i =1;
+       while(p.distanceTo(s)<=20){
+		   p.forward(i);
+		   p.turnRight();
+		   i++;
+	   }
+	   System.out.println(p);
+	   System.out.println("BillmaWillma distance travelled: " + p.getDistanceTravelled());
+	   System.out.println("BillmaWillma made " + i + " moves.");
     }
+    
  public static void moveTo(Robot r, int targetX, int targetY){
-			String heading = t.getHeading();
+			String heading = r.getHeading();
 			if(heading.equals("E")){
 				r.turnLeft();
 			}else if(heading.equals("S")){
@@ -52,7 +71,7 @@ public class RobotDriver {
 				r.turnRight();
 			}else {}
 			
-			x = r.getX();
+			int x = r.getX();
 			int distanceX = targetX-x;
 			if(distanceX>0){
 				r.turnRight();
@@ -60,14 +79,15 @@ public class RobotDriver {
 				r.turnLeft();
 			} else if (distanceX<0){
 				r.turnLeft();
-				r.forward(0-distanceX);
+				r.forward(0 - distanceX);
 				r.turnRight();
 			}
 			
-			int y = r.getY;
+			int y = r.getY();
+			int distanceY = targetY-y;
 			if(distanceY>0){
 				r.forward(distanceY);
-			} else if (distanceX<0){
+			} else if (distanceY<0){
 				r.turnLeft();
 				r.turnLeft();
 				r.forward(0-distanceY);
