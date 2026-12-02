@@ -25,11 +25,11 @@ public class VendingMachine {
         return name + ": " + chips + " left @ " + price + "c, credit " + insert + "c";
     }
 
-    public int insert(int n) {
-        int ans = -1;
+    public boolean insert(int n) {
+		boolean ans = false;
         if (!isSoldOut()) {
             insert += n;
-            ans = insert;
+            ans = true;
         }
         return ans;
     }
@@ -56,3 +56,10 @@ public class VendingMachine {
         return insert;
     }
 }
+
+//	Reflection:
+//	
+//	Purchase returns -1 whenever there are not enough credits to purchase a chip and whenever there are no more chips left to sell.
+//	purchase(200) returns false because there are no more chips left in the object (i.e. isSoldOut() is true). Hence it does nothing (does not add 200 to the object's field).
+//	"sold" for getTotalSold() has to be static as it increases by 1 whenever any object uses purchase(). The last line gace this hint.
+//	
