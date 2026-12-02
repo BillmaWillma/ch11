@@ -30,3 +30,12 @@ public class ClickCounter{
 	}
 	
 }
+
+//	Reflection:
+//	
+//	I used an if statement checking if the click count would be less the maximum allowed clicks that can be stored in the object.
+//	if it would, add 1 click. Otherwise, no clicks would be added.
+//	The second println(door.isFull()) and println(door) gave this away.
+//	Count cannot be static because gym and door both have their separate count instance variables.
+//	If count was static, it'd be the same for every object, which is not what the terminal printed in the last line.
+//	
